@@ -79,3 +79,32 @@ Allison Horst, Alison Hill, and Kristen Gorman.
 ## License
 
 MIT License. See LICENSE for details.
+
+## GitHub Container Registry
+
+I published my Docker image to GitHub Container Registry
+so that other users can run my penguin ETL pipeline without
+having to build the Docker image.
+
+The image is publicly available and can be downloaded using:
+
+```bash
+docker pull ghcr.io/oliviavick/penguin-etl:1.0
+```
+
+To run the pipeline and save the output locally-
+
+```bash
+mkdir -p output
+docker run --rm -v "$PWD/output:/app/output" ghcr.io/oliviavick/penguin-etl:1.0
+```
+
+I successfully tested the published container and received
+the following results-
+
+- Records read: 344
+- Records rejected: 2
+- Records written: 5
+- Execution time: 0.032 seconds
+
+The results show my locally built Docker image.
