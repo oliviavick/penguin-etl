@@ -108,3 +108,30 @@ the following results-
 - Execution time: 0.032 seconds
 
 The results show my locally built Docker image.
+
+## AWS EC2 Deployment
+
+I tested my containerized ETL pipeline on an AWS EC2
+t3.micro instance running Amazon Linux 2023. I connected
+to the instance using SSH and installed Docker.
+
+I pulled my published Docker image from the GitHub
+Container Registry using the following command-
+
+docker pull ghcr.io/oliviavick/penguin-etl:1.0
+
+I then ran the container with a mounted output directory
+so that the results would remain available after the
+container stopped.
+
+### AWS Execution Results
+
+- Records read: 344
+- Records rejected: 2
+- Records written: 5
+- Execution time: 0.013 seconds
+
+The output CSV matched the results produced on my local
+computer. This show that the containerized
+pipeline can run in different computing environments
+without changing the pipeline code.
